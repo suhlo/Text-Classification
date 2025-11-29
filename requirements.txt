@@ -1,0 +1,5 @@
+flask
+langdetect
+pandas
+scikit-learn
+joblib

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Language Detection & Classification</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="top-nav">
+        <div class="brand">
+          <div class="brand-logo">LC</div>
+          <div class="brand-text">
+            <span class="brand-title">Language Classifier</span>
+            <span class="brand-subtitle">ML + langdetect</span>
+          </div>
+        </div>
+        <div class="nav-right">
+          <span class="badge badge-pill">v1.0</span>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section class="hero">
+          <div class="hero-text">
+            <h1>Detect & classify language instantly</h1>
+            <p>
+              Paste any text and see how the machine learning model and
+              <code>langdetect</code> work together to identify the language.
+            </p>
+          </div>
+        </section>
+
+        <section class="content-grid">
+          <!-- Left: Input card -->
+          <div class="card card-input">
+            <div class="card-header">
+              <h2>Try it out</h2>
+              <p class="card-subtitle">
+                Type or paste text in any supported language and click
+                <strong>Detect</strong>.
+              </p>
+            </div>
+
+            <div class="card-body">
+              <label for="text" class="field-label">Input text</label>
+              <div class="textarea-wrapper">
+                <textarea
+                  id="text"
+                  name="text"
+                  rows="6"
+                  placeholder="e.g. नमस्ते, आप कैसे हैं? / ನಮಸ್ಕಾರ, ನೀವು ಹೇಗಿದ್ದೀರಾ? / வணக்கம், நீங்கள் எப்படி இருக்கிறீர்கள்?"
+                ></textarea>
+              </div>
+
+              <div class="examples">
+                <span class="examples-label">Quick examples:</span>
+                <button
+                  type="button"
+                  class="chip"
+                  data-text="ನಮಸ್ಕಾರ, ನೀವು ಹೇಗಿದ್ದೀರಾ?"
+                >
+                  Kannada
+                </button>
+                <button
+                  type="button"
+                  class="chip"
+                  data-text="నమస్తే, మీరు ఎలా ఉన్నారు?"
+                >
+                  Telugu
+                </button>
+                <button
+                  type="button"
+                  class="chip"
+                  data-text="வணக்கம், நீங்கள் எப்படி இருக்கிறீர்கள்?"
+                >
+                  Tamil
+                </button>
+                <button
+                  type="button"
+                  class="chip"
+                  data-text="नमस्ते, आप कैसे हैं?"
+                >
+                  Hindi
+                </button>
+                <button
+                  type="button"
+                  class="chip"
+                  data-text="Hello, how are you?"
+                >
+                  English
+                </button>
+              </div>
+            </div>
+
+            <div class="card-footer">
+              <button id="detect-btn" type="button" class="btn primary-btn">
+                <span class="btn-label">Detect language</span>
+                <span class="btn-loader" aria-hidden="true"></span>
+              </button>
+              <button id="clear-btn" type="button" class="btn ghost-btn">
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Result card -->
+          <div class="card card-result">
+            <div class="card-header">
+              <h2>Result</h2>
+              <p class="card-subtitle">
+                Combined output from the ML model and <code>langdetect</code>.
+              </p>
+            </div>
+
+            <div id="result" class="card-body result-panel empty">
+              <div class="result-placeholder">
+                <div class="placeholder-icon">🔍</div>
+                <p>
+                  No prediction yet. Enter some text on the left and click
+                  <strong>Detect language</strong>.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>Built with Flask, scikit-learn &amp; langdetect</span>
+      </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='scripts.js') }}"></script>
+  </body>
+</html>
