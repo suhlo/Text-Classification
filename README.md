@@ -160,9 +160,6 @@ This greatly improves accuracy for Indian languages with similar vocabulary or s
 
 ---
 
-# 🖥️ Screenshots
-
-(Add screenshots here if you want)
 
 ---
 
